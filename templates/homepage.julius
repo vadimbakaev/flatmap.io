@@ -116,7 +116,10 @@ function createPopUp(currentFeature) {
     let prop = currentFeature.properties;
     let id = prop.id;
     let name = prop.name;
-    let website = prop.website;
+    let website = (prop.website || '').trim();
+    if (website && !/^(https?:)?\/\//i.test(website)) {
+        website = 'https://' + website;
+    }
     let socials = JSON.parse(prop.socials);
     let github = socials.github;
     let gitlab = socials.gitlab;
